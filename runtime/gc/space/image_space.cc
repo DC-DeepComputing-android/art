@@ -3299,6 +3299,13 @@ bool ImageSpace::LoadBootImage(
   DCHECK(extra_reservation != nullptr);
   DCHECK_NE(image_isa, InstructionSet::kNone);
 
+  if (Runtime::Current() != nullptr && !Runtime::Current()->IsAotCompiler()) {
+  //if (!image_locations.empty()) {
+  	LOG(ERROR) << "Could not create image space with image file '"
+      << Join(image_locations, kComponentSeparator) << "'. Attempting to fall back to imageless ";
+	  return false;
+  }
+
   if (image_locations.empty()) {
     return false;
   }
