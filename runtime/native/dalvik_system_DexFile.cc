@@ -567,8 +567,8 @@ static jint GetDexOptNeeded(JNIEnv* env,
                             const char* instruction_set,
                             const char* compiler_filter_name,
                             const char* class_loader_context,
-                            bool profile_changed,
-                            bool downgrade) {
+                            bool profile_changed ATTRIBUTE_UNUSED,
+                            bool downgrade ATTRIBUTE_UNUSED) {
   if ((filename == nullptr) || !OS::FileExists(filename)) {
     LOG(ERROR) << "DexFile_getDexOptNeeded file '" << filename << "' does not exist";
     ScopedLocalRef<jclass> fnfe(env, env->FindClass("java/io/FileNotFoundException"));
@@ -623,9 +623,13 @@ static jint GetDexOptNeeded(JNIEnv* env,
     return OatFileAssistant::kNoDexOptNeeded;
   }
 
+#if 0
   return oat_file_assistant.GetDexOptNeeded(filter,
                                             profile_changed,
                                             downgrade);
+#else
+  return OatFileAssistant::kNoDexOptNeeded;
+#endif
 }
 
 static jstring DexFile_getDexFileStatus(JNIEnv* env,
