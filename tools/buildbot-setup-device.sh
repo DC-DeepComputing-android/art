@@ -139,13 +139,13 @@ $verbose && adb logcat -p
 
 msginfo "Kill stalled dalvikvm processes"
 # 'ps' on M can sometimes hang.
-timeout 2s adb shell "ps" >/dev/null
+timeout 2s adb shell "ps -f" >/dev/null
 if [[ $? == 124 ]] && [[ "$ART_TEST_RUN_ON_ARM_FVP" != true ]]; then
   msginfo "Rebooting device to fix 'ps'"
   adb reboot
   adb wait-for-device root
 else
-  processes=$(adb shell "ps" | grep dalvikvm | awk '{print $2}')
+  processes=$(adb shell "ps -f" | grep dalvikvm | awk '{print $2}')
   for i in $processes; do adb shell kill -9 $i; done
 fi
 
